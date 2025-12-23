@@ -1,0 +1,673 @@
+C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe, Version: 8.0.44 (MySQL Community Server - GPL). started with:
+TCP Port: 3306, Named Pipe: MySQL
+Time                 Id Command    Argument
+2025-12-18T10:05:40.165140Z	    8 Query	SHOW VARIABLES LIKE 'general_log%'
+2025-12-18T10:05:40.169659Z	    8 Query	SHOW VARIABLES LIKE 'log_output'
+2025-12-18T10:10:24.993483Z	    8 Query	EXPLAIN
+
+SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+
+
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m ON m.object_id = rr.object_id AND m.max_date = rr.creation_date
+) r ON r.object_id = ro.object_id
+
+LEFT JOIN owner ow
+  ON ow.owner_id = r.owner_id
+
+
+LEFT JOIN (
+  SELECT aa.*
+  FROM assessment aa
+  JOIN (
+    SELECT object_id, MAX(assessment_date) AS max_date
+    FROM assessment
+    GROUP BY object_id
+  ) m ON m.object_id = aa.object_id AND m.max_date = aa.assessment_date
+) a ON a.object_id = ro.object_id
+
+ORDER BY ro.object_id
+2025-12-18T10:12:54.458905Z	    9 Connect	root@localhost on  using SSL/TLS
+2025-12-18T10:12:54.459557Z	    9 Query	select @@version_comment limit 1
+2025-12-18T10:13:02.393016Z	    9 Query	SELECT DATABASE()
+2025-12-18T10:13:02.393782Z	    9 Init DB	real_estate
+2025-12-18T10:13:12.450183Z	    9 Query	EXPLAIN
+SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m ON m.object_id = rr.object_id AND m.max_date = rr.creation_date
+) r ON r.object_id = ro.object_id
+LEFT JOIN owner ow
+  ON ow.owner
+2025-12-18T10:14:00.176757Z	    9 Query	DESCRIBE assessment
+2025-12-18T10:16:09.432587Z	    9 Query	EXPLAIN
+SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m
+    ON m.object_id = rr.object_id
+   AND m.max_date  = rr.creation_date
+) r
+  ON r.object_id = ro.object_id
+
+LEFT JOIN owner ow
+  ON ow.owner_id = r.owner_id
+
+LEFT JOIN (
+  SELECT aa.*
+  FROM assessment aa
+  JOIN (
+    SELECT object_id, MAX(assessment_date) AS max_date
+    FROM assessment
+    GROUP BY object_id
+  ) m2
+    ON m2.object_id = aa.object_id
+   AND m2.max_date  = aa.assessment_date
+) a
+  ON a.object_id = ro.object_id
+
+ORDER BY ro.object_id
+2025-12-21T07:09:31.694709Z	   10 Connect	MSI@localhost on  using TCP/IP
+2025-12-21T07:09:31.700879Z	   10 Connect	Access denied for user 'MSI'@'localhost' (using password: NO)
+2025-12-21T07:09:33.910570Z	   11 Connect	MSI@localhost on  using TCP/IP
+2025-12-21T07:09:33.910702Z	   11 Connect	Access denied for user 'MSI'@'localhost' (using password: NO)
+2025-12-21T07:09:37.452001Z	   12 Connect	MSI@localhost on  using TCP/IP
+2025-12-21T07:09:37.452102Z	   12 Connect	Access denied for user 'MSI'@'localhost' (using password: NO)
+2025-12-21T07:12:13.120146Z	   13 Connect	MSI@localhost on  using TCP/IP
+2025-12-21T07:12:13.120251Z	   13 Connect	Access denied for user 'MSI'@'localhost' (using password: NO)
+2025-12-21T07:12:15.718146Z	   14 Connect	MSI@localhost on  using TCP/IP
+2025-12-21T07:12:15.718205Z	   14 Connect	Access denied for user 'MSI'@'localhost' (using password: NO)
+2025-12-21T07:13:53.599119Z	   15 Connect	root@localhost on  using TCP/IP
+2025-12-21T07:13:53.599216Z	   15 Connect	Access denied for user 'root'@'localhost' (using password: NO)
+2025-12-21T07:13:58.752919Z	   16 Connect	root@localhost on  using TCP/IP
+2025-12-21T07:13:58.752999Z	   16 Connect	Access denied for user 'root'@'localhost' (using password: NO)
+2025-12-21T07:14:05.144583Z	   17 Connect	root@localhost on  using TCP/IP
+2025-12-21T07:14:05.144656Z	   17 Connect	Access denied for user 'root'@'localhost' (using password: NO)
+2025-12-21T07:15:17.424119Z	   18 Connect	root@localhost on  using SSL/TLS
+2025-12-21T07:15:17.424184Z	   18 Connect	Access denied for user 'root'@'localhost' (using password: YES)
+2025-12-21T07:16:07.022644Z	   19 Connect	root@localhost on  using SSL/TLS
+2025-12-21T07:16:07.042739Z	   19 Query	select @@version_comment limit 1
+2025-12-21T07:16:13.516938Z	   19 Query	SHOW DATABASES
+2025-12-21T07:16:23.865635Z	   19 Query	SELECT DATABASE()
+2025-12-21T07:16:23.870025Z	   19 Init DB	real_estate
+2025-12-21T07:16:35.645427Z	   19 Query	SHOW TABLES
+2025-12-21T07:18:03.229545Z	   20 Connect	root@localhost on  using SSL/TLS
+2025-12-21T07:18:03.230117Z	   20 Query	select @@version_comment limit 1
+2025-12-21T07:18:16.226864Z	   20 Query	SHOW DATABASES
+2025-12-21T07:18:26.162004Z	   20 Query	SELECT DATABASE()
+2025-12-21T07:18:26.162736Z	   20 Init DB	real_estate
+2025-12-21T07:21:07.703900Z	   21 Connect	root@localhost on  using SSL/TLS
+2025-12-21T07:21:07.704700Z	   21 Query	select @@version_comment limit 1
+2025-12-21T07:21:30.792037Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:21:30.793180Z	   21 Init DB	real_estate
+2025-12-21T07:21:51.074284Z	   21 Query	INSERT INTO reestr (object_id, owner_id, creation_date, registry_authority) VALUES
+(1, 1, '2023-12-01', 'Росреестр'),
+(1, 2, '2025-01-20', 'Росреестр'),
+
+(2, 3, '2024-04-11', 'Росреестр'),
+
+(3, 1, '2024-05-10', 'Росреестр'),
+(3, 3, '2025-02-12', 'Росреестр')
+2025-12-21T07:21:55.159747Z	   21 Query	INSERT INTO reestr (object_id, owner_id, creation_date, registry_authority) VALUES
+(1, 1, '2023-12-01', 'Росреестр'),
+(1, 2, '2025-01-20', 'Росреестр'),
+
+(2, 3, '2024-04-11', 'Росреестр'),
+
+(3, 1, '2024-05-10', 'Росреестр'),
+(3, 3, '2025-02-12', 'Росреестр')
+2025-12-21T07:22:32.376058Z	   21 Query	INSERT INTO owner (full_name, person_type, passport_data) VALUES
+('Иванов Иван Иванович', 'физическое', '45 01 123456'),
+('Петров Пётр Петрович', 'физическое', '45 02 654321'),
+('ООО "СтройИнвест"',     'юридическое', 'ОГРН 1234567890123')
+2025-12-21T07:22:39.296361Z	   21 Query	INSERT INTO owner (full_name, person_type, passport_data) VALUES
+('Иванов Иван Иванович', 'физическое', '45 01 123456'),
+('Петров Пётр Петрович', 'физическое', '45 02 654321'),
+('ООО "СтройИнвест"',     'юридическое', 'ОГРН 1234567890123')
+2025-12-21T07:24:05.429086Z	   21 Query	DROP TABLE IF EXISTS owner
+2025-12-21T07:24:05.433561Z	   21 Query	CREATE TABLE owner (
+  owner_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  person_type VARCHAR(30) NOT NULL,          
+  passport_data VARCHAR(80) NOT NULL
+) ENGINE=InnoDB
+2025-12-21T07:24:25.588549Z	   21 Query	SHOW TABLES
+2025-12-21T07:25:13.138238Z	   21 Query	SET NAMES utf8mb4
+2025-12-21T07:25:13.140690Z	   21 Query	SET FOREIGN_KEY_CHECKS = 0
+2025-12-21T07:25:13.142305Z	   21 Query	DROP DATABASE IF EXISTS real_estate
+2025-12-21T07:25:13.202190Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:25:13.202780Z	   21 Query	CREATE DATABASE real_estate DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci
+2025-12-21T07:25:13.207236Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:25:13.207428Z	   21 Init DB	real_estate
+2025-12-21T07:25:13.217148Z	   21 Query	DROP TABLE IF EXISTS object_class
+2025-12-21T07:25:13.220216Z	   21 Query	CREATE TABLE object_class (
+  class_id INT AUTO_INCREMENT PRIMARY KEY,
+  class_name VARCHAR(100) NOT NULL,
+  description VARCHAR(255)
+) ENGINE=InnoDB
+2025-12-21T07:25:13.245106Z	   21 Query	DROP TABLE IF EXISTS realty_object
+2025-12-21T07:25:13.247075Z	   21 Query	CREATE TABLE realty_object (
+  object_id INT AUTO_INCREMENT PRIMARY KEY,
+  address VARCHAR(255) NOT NULL,
+  area DECIMAL(10,2) NOT NULL,
+  cadastral_number VARCHAR(50) NOT NULL,
+  class_id INT NOT NULL,
+
+  CONSTRAINT uq_cadastral UNIQUE (cadastral_number),
+
+  CONSTRAINT fk_object_class
+    FOREIGN KEY (class_id) REFERENCES object_class(class_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:25:13.285946Z	   21 Query	DROP TABLE IF EXISTS owner
+2025-12-21T07:25:13.288237Z	   21 Query	CREATE TABLE owner (
+  owner_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  person_type VARCHAR(30) NOT NULL,          
+  passport_data VARCHAR(80) NOT NULL
+) ENGINE=InnoDB
+2025-12-21T07:25:13.318463Z	   21 Query	DROP TABLE IF EXISTS assessment
+2025-12-21T07:25:13.321636Z	   21 Query	CREATE TABLE assessment (
+  assessment_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  assessment_date DATE NOT NULL,
+  cost DECIMAL(14,2) NOT NULL,
+  assessment_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_assessment_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:25:13.359605Z	   21 Query	CREATE INDEX idx_assessment_object_date ON assessment(object_id, assessment_date)
+2025-12-21T07:25:13.393545Z	   21 Query	DROP TABLE IF EXISTS reestr
+2025-12-21T07:25:13.396283Z	   21 Query	CREATE TABLE reestr (
+  reestr_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  owner_id INT NOT NULL,
+  creation_date DATE NOT NULL,
+  registry_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_reestr_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT,
+
+  CONSTRAINT fk_reestr_owner
+    FOREIGN KEY (owner_id) REFERENCES owner(owner_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:25:13.431010Z	   21 Query	CREATE INDEX idx_reestr_object_date ON reestr(object_id, creation_date)
+2025-12-21T07:25:13.448312Z	   21 Query	CREATE INDEX idx_reestr_owner_date ON reestr(owner_id, creation_date)
+2025-12-21T07:25:13.466537Z	   21 Query	INSERT INTO object_class (class_name, description) VALUES
+('Квартира', 'Жилое помещение в многоквартирном доме'),
+('Дом', 'Индивидуальный жилой дом'),
+('Земельный участок', 'Участок земли с кадастровым номером')
+2025-12-21T07:25:13.475721Z	   21 Query	INSERT INTO realty_object (address, area, cadastral_number, class_id) VALUES
+('г. Москва, ул. Тверская, д. 10, кв. 15', 54.30, '77:01:000401:1001', 1),
+('г. Москва, ул. Арбат, д. 25',            120.00,'77:01:000402:2002', 2),
+('Московская обл., Одинцовский р-н, уч. 5', 800.00,'50:20:0010203:3003',3)
+2025-12-21T07:25:13.482346Z	   21 Query	INSERT INTO owner (full_name, person_type, passport_data) VALUES
+('Иванов Иван Иванович', 'физическое', '45 01 123456'),
+('Петров Пётр Петрович', 'физическое', '45 02 654321'),
+('ООО "СтройИнвест"',     'юридическое', 'ОГРН 1234567890123')
+2025-12-21T07:25:13.491370Z	   21 Query	INSERT INTO assessment (object_id, assessment_date, cost, assessment_authority) VALUES
+(1, '2024-01-10', 12500000.00, 'ГБУ Оценка'),
+(1, '2025-03-15', 13250000.00, 'ГБУ Оценка'),
+(2, '2024-02-05', 45000000.00, 'Независимая оценка "Эксперт"'),
+(3, '2024-06-01',  9000000.00, 'Независимая оценка "Эксперт"')
+2025-12-21T07:25:13.501685Z	   21 Query	INSERT INTO reestr (object_id, owner_id, creation_date, registry_authority) VALUES
+(1, 1, '2023-12-01', 'Росреестр'),
+(1, 2, '2025-01-20', 'Росреестр'),
+
+(2, 3, '2024-04-11', 'Росреестр'),
+
+(3, 1, '2024-05-10', 'Росреестр'),
+(3, 3, '2025-02-12', 'Росреестр')
+2025-12-21T07:25:13.506598Z	   21 Query	SET FOREIGN_KEY_CHECKS = 1
+2025-12-21T07:25:13.506971Z	   21 Query	SHOW TABLES
+2025-12-21T07:25:13.522885Z	   21 Query	SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+
+
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m ON m.object_id = rr.object_id AND m.max_date = rr.creation_date
+) r ON r.object_id = ro.object_id
+
+LEFT JOIN owner ow
+  ON ow.owner_id = r.owner_id
+
+
+LEFT JOIN (
+  SELECT aa.*
+  FROM assessment aa
+  JOIN (
+    SELECT object_id, MAX(assessment_date) AS max_date
+    FROM assessment
+    GROUP BY object_id
+  ) m ON m.object_id = aa.object_id AND m.max_date = aa.assessment_date
+) a ON a.object_id = ro.object_id
+
+ORDER BY ro.object_id
+2025-12-21T07:25:13.570916Z	   21 Query	SELECT
+  ro.object_id         AS object_id,
+  ro.address           AS address,
+  oc.class_name        AS object_class,
+  r.creation_date      AS registry_date,
+  ow.full_name         AS owner,
+  r.registry_authority AS registry_authority
+FROM reestr r
+JOIN realty_object ro
+  ON ro.object_id = r.object_id
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+JOIN owner ow
+  ON ow.owner_id = r.owner_id
+ORDER BY ro.object_id, r.creation_date
+2025-12-21T07:26:41.738410Z	   21 Query	SELECT * FROM owner
+2025-12-21T07:27:40.596769Z	   21 Query	SET NAMES utf8mb4
+2025-12-21T07:27:40.597771Z	   21 Query	SET FOREIGN_KEY_CHECKS = 0
+2025-12-21T07:27:40.598485Z	   21 Query	DROP DATABASE IF EXISTS real_estate
+2025-12-21T07:27:40.640727Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:27:40.640945Z	   21 Query	CREATE DATABASE real_estate DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci
+2025-12-21T07:27:40.645517Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:27:40.645817Z	   21 Init DB	real_estate
+2025-12-21T07:27:40.648345Z	   21 Query	DROP TABLE IF EXISTS object_class
+2025-12-21T07:27:40.650870Z	   21 Query	CREATE TABLE object_class (
+  class_id INT AUTO_INCREMENT PRIMARY KEY,
+  class_name VARCHAR(100) NOT NULL,
+  description VARCHAR(255)
+) ENGINE=InnoDB
+2025-12-21T07:27:40.668839Z	   21 Query	DROP TABLE IF EXISTS realty_object
+2025-12-21T07:27:40.670893Z	   21 Query	CREATE TABLE realty_object (
+  object_id INT AUTO_INCREMENT PRIMARY KEY,
+  address VARCHAR(255) NOT NULL,
+  area DECIMAL(10,2) NOT NULL,
+  cadastral_number VARCHAR(50) NOT NULL,
+  class_id INT NOT NULL,
+
+  CONSTRAINT uq_cadastral UNIQUE (cadastral_number),
+
+  CONSTRAINT fk_object_class
+    FOREIGN KEY (class_id) REFERENCES object_class(class_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:40.707929Z	   21 Query	DROP TABLE IF EXISTS owner
+2025-12-21T07:27:40.710256Z	   21 Query	CREATE TABLE owner (
+  owner_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  person_type VARCHAR(30) NOT NULL,          
+  passport_data VARCHAR(80) NOT NULL
+) ENGINE=InnoDB
+2025-12-21T07:27:40.729705Z	   21 Query	DROP TABLE IF EXISTS assessment
+2025-12-21T07:27:40.733386Z	   21 Query	CREATE TABLE assessment (
+  assessment_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  assessment_date DATE NOT NULL,
+  cost DECIMAL(14,2) NOT NULL,
+  assessment_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_assessment_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:40.765555Z	   21 Query	CREATE INDEX idx_assessment_object_date ON assessment(object_id, assessment_date)
+2025-12-21T07:27:40.782353Z	   21 Query	DROP TABLE IF EXISTS reestr
+2025-12-21T07:27:40.784527Z	   21 Query	CREATE TABLE reestr (
+  reestr_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  owner_id INT NOT NULL,
+  creation_date DATE NOT NULL,
+  registry_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_reestr_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT,
+
+  CONSTRAINT fk_reestr_owner
+    FOREIGN KEY (owner_id) REFERENCES owner(owner_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:40.819253Z	   21 Query	CREATE INDEX idx_reestr_object_date ON reestr(object_id, creation_date)
+2025-12-21T07:27:40.836968Z	   21 Query	CREATE INDEX idx_reestr_owner_date ON reestr(owner_id, creation_date)
+2025-12-21T07:27:40.855340Z	   21 Query	INSERT INTO object_class (class_name, description) VALUES
+('Квартира', 'Жилое помещение в многоквартирном доме'),
+('Дом', 'Индивидуальный жилой дом'),
+('Земельный участок', 'Участок земли с кадастровым номером')
+2025-12-21T07:27:40.862000Z	   21 Query	INSERT INTO realty_object (address, area, cadastral_number, class_id) VALUES
+('г. Москва, ул. Тверская, д. 10, кв. 15', 54.30, '77:01:000401:1001', 1),
+('г. Москва, ул. Арбат, д. 25',            120.00,'77:01:000402:2002', 2),
+('Московская обл., Одинцовский р-н, уч. 5', 800.00,'50:20:0010203:3003',3)
+2025-12-21T07:27:40.869171Z	   21 Query	INSERT INTO owner (full_name, person_type, passport_data) VALUES
+('Иванов Иван Иванович', 'физическое', '45 01 123456'),
+('Петров Пётр Петрович', 'физическое', '45 02 654321'),
+('ООО "СтройИнвест"',     'юридическое', 'ОГРН 1234567890123')
+2025-12-21T07:27:40.876130Z	   21 Query	INSERT INTO assessment (object_id, assessment_date, cost, assessment_authority) VALUES
+(1, '2024-01-10', 12500000.00, 'ГБУ Оценка'),
+(1, '2025-03-15', 13250000.00, 'ГБУ Оценка'),
+(2, '2024-02-05', 45000000.00, 'Независимая оценка "Эксперт"'),
+(3, '2024-06-01',  9000000.00, 'Независимая оценка "Эксперт"')
+2025-12-21T07:27:40.885297Z	   21 Query	INSERT INTO reestr (object_id, owner_id, creation_date, registry_authority) VALUES
+(1, 1, '2023-12-01', 'Росреестр'),
+(1, 2, '2025-01-20', 'Росреестр'),
+
+(2, 3, '2024-04-11', 'Росреестр'),
+
+(3, 1, '2024-05-10', 'Росреестр'),
+(3, 3, '2025-02-12', 'Росреестр')
+2025-12-21T07:27:40.889767Z	   21 Query	SET FOREIGN_KEY_CHECKS = 1
+2025-12-21T07:27:40.890262Z	   21 Query	SHOW TABLES
+2025-12-21T07:27:40.896903Z	   21 Query	SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+
+
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m ON m.object_id = rr.object_id AND m.max_date = rr.creation_date
+) r ON r.object_id = ro.object_id
+
+LEFT JOIN owner ow
+  ON ow.owner_id = r.owner_id
+
+
+LEFT JOIN (
+  SELECT aa.*
+  FROM assessment aa
+  JOIN (
+    SELECT object_id, MAX(assessment_date) AS max_date
+    FROM assessment
+    GROUP BY object_id
+  ) m ON m.object_id = aa.object_id AND m.max_date = aa.assessment_date
+) a ON a.object_id = ro.object_id
+
+ORDER BY ro.object_id
+2025-12-21T07:27:40.929510Z	   21 Query	SELECT
+  ro.object_id         AS object_id,
+  ro.address           AS address,
+  oc.class_name        AS object_class,
+  r.creation_date      AS registry_date,
+  ow.full_name         AS owner,
+  r.registry_authority AS registry_authority
+FROM reestr r
+JOIN realty_object ro
+  ON ro.object_id = r.object_id
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+JOIN owner ow
+  ON ow.owner_id = r.owner_id
+ORDER BY ro.object_id, r.creation_date
+2025-12-21T07:27:45.087469Z	   21 Query	SET NAMES utf8mb4
+2025-12-21T07:27:47.588099Z	   21 Query	SET NAMES utf8mb4
+2025-12-21T07:27:47.588955Z	   21 Query	SET FOREIGN_KEY_CHECKS = 0
+2025-12-21T07:27:47.589618Z	   21 Query	DROP DATABASE IF EXISTS real_estate
+2025-12-21T07:27:47.636884Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:27:47.637184Z	   21 Query	CREATE DATABASE real_estate DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci
+2025-12-21T07:27:47.642941Z	   21 Query	SELECT DATABASE()
+2025-12-21T07:27:47.643142Z	   21 Init DB	real_estate
+2025-12-21T07:27:47.645551Z	   21 Query	DROP TABLE IF EXISTS object_class
+2025-12-21T07:27:47.648750Z	   21 Query	CREATE TABLE object_class (
+  class_id INT AUTO_INCREMENT PRIMARY KEY,
+  class_name VARCHAR(100) NOT NULL,
+  description VARCHAR(255)
+) ENGINE=InnoDB
+2025-12-21T07:27:47.677384Z	   21 Query	DROP TABLE IF EXISTS realty_object
+2025-12-21T07:27:47.680323Z	   21 Query	CREATE TABLE realty_object (
+  object_id INT AUTO_INCREMENT PRIMARY KEY,
+  address VARCHAR(255) NOT NULL,
+  area DECIMAL(10,2) NOT NULL,
+  cadastral_number VARCHAR(50) NOT NULL,
+  class_id INT NOT NULL,
+
+  CONSTRAINT uq_cadastral UNIQUE (cadastral_number),
+
+  CONSTRAINT fk_object_class
+    FOREIGN KEY (class_id) REFERENCES object_class(class_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:47.716686Z	   21 Query	DROP TABLE IF EXISTS owner
+2025-12-21T07:27:47.720939Z	   21 Query	CREATE TABLE owner (
+  owner_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  person_type VARCHAR(30) NOT NULL,          
+  passport_data VARCHAR(80) NOT NULL
+) ENGINE=InnoDB
+2025-12-21T07:27:47.739936Z	   21 Query	DROP TABLE IF EXISTS assessment
+2025-12-21T07:27:47.742204Z	   21 Query	CREATE TABLE assessment (
+  assessment_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  assessment_date DATE NOT NULL,
+  cost DECIMAL(14,2) NOT NULL,
+  assessment_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_assessment_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:47.772144Z	   21 Query	CREATE INDEX idx_assessment_object_date ON assessment(object_id, assessment_date)
+2025-12-21T07:27:47.790019Z	   21 Query	DROP TABLE IF EXISTS reestr
+2025-12-21T07:27:47.792466Z	   21 Query	CREATE TABLE reestr (
+  reestr_id INT AUTO_INCREMENT PRIMARY KEY,
+  object_id INT NOT NULL,
+  owner_id INT NOT NULL,
+  creation_date DATE NOT NULL,
+  registry_authority VARCHAR(150) NOT NULL,
+
+  CONSTRAINT fk_reestr_object
+    FOREIGN KEY (object_id) REFERENCES realty_object(object_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT,
+
+  CONSTRAINT fk_reestr_owner
+    FOREIGN KEY (owner_id) REFERENCES owner(owner_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB
+2025-12-21T07:27:47.829071Z	   21 Query	CREATE INDEX idx_reestr_object_date ON reestr(object_id, creation_date)
+2025-12-21T07:27:47.844366Z	   21 Query	CREATE INDEX idx_reestr_owner_date ON reestr(owner_id, creation_date)
+2025-12-21T07:27:47.860018Z	   21 Query	INSERT INTO object_class (class_name, description) VALUES
+('Квартира', 'Жилое помещение в многоквартирном доме'),
+('Дом', 'Индивидуальный жилой дом'),
+('Земельный участок', 'Участок земли с кадастровым номером')
+2025-12-21T07:27:47.868287Z	   21 Query	INSERT INTO realty_object (address, area, cadastral_number, class_id) VALUES
+('г. Москва, ул. Тверская, д. 10, кв. 15', 54.30, '77:01:000401:1001', 1),
+('г. Москва, ул. Арбат, д. 25',            120.00,'77:01:000402:2002', 2),
+('Московская обл., Одинцовский р-н, уч. 5', 800.00,'50:20:0010203:3003',3)
+2025-12-21T07:27:47.874998Z	   21 Query	INSERT INTO owner (full_name, person_type, passport_data) VALUES
+('Иванов Иван Иванович', 'физическое', '45 01 123456'),
+('Петров Пётр Петрович', 'физическое', '45 02 654321'),
+('ООО "СтройИнвест"',     'юридическое', 'ОГРН 1234567890123')
+2025-12-21T07:27:47.882018Z	   21 Query	INSERT INTO assessment (object_id, assessment_date, cost, assessment_authority) VALUES
+(1, '2024-01-10', 12500000.00, 'ГБУ Оценка'),
+(1, '2025-03-15', 13250000.00, 'ГБУ Оценка'),
+(2, '2024-02-05', 45000000.00, 'Независимая оценка "Эксперт"'),
+(3, '2024-06-01',  9000000.00, 'Независимая оценка "Эксперт"')
+2025-12-21T07:27:47.892323Z	   21 Query	INSERT INTO reestr (object_id, owner_id, creation_date, registry_authority) VALUES
+(1, 1, '2023-12-01', 'Росреестр'),
+(1, 2, '2025-01-20', 'Росреестр'),
+
+(2, 3, '2024-04-11', 'Росреестр'),
+
+(3, 1, '2024-05-10', 'Росреестр'),
+(3, 3, '2025-02-12', 'Росреестр')
+2025-12-21T07:27:47.896821Z	   21 Query	SET FOREIGN_KEY_CHECKS = 1
+2025-12-21T07:27:47.897496Z	   21 Query	SHOW TABLES
+2025-12-21T07:27:47.905125Z	   21 Query	SELECT
+  ro.object_id            AS object_id,
+  ro.address              AS address,
+  ro.area                 AS area,
+  ro.cadastral_number     AS cadastral_number,
+  oc.class_name           AS object_class,
+
+  r.creation_date         AS last_registry_date,
+  r.registry_authority    AS registry_authority,
+  ow.full_name            AS current_owner,
+
+  a.assessment_date       AS last_assessment_date,
+  a.cost                  AS last_assessment_cost,
+  a.assessment_authority  AS last_assessment_authority
+FROM realty_object ro
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+
+
+LEFT JOIN (
+  SELECT rr.*
+  FROM reestr rr
+  JOIN (
+    SELECT object_id, MAX(creation_date) AS max_date
+    FROM reestr
+    GROUP BY object_id
+  ) m ON m.object_id = rr.object_id AND m.max_date = rr.creation_date
+) r ON r.object_id = ro.object_id
+
+LEFT JOIN owner ow
+  ON ow.owner_id = r.owner_id
+
+
+LEFT JOIN (
+  SELECT aa.*
+  FROM assessment aa
+  JOIN (
+    SELECT object_id, MAX(assessment_date) AS max_date
+    FROM assessment
+    GROUP BY object_id
+  ) m ON m.object_id = aa.object_id AND m.max_date = aa.assessment_date
+) a ON a.object_id = ro.object_id
+
+ORDER BY ro.object_id
+2025-12-21T07:27:47.938984Z	   21 Query	SELECT
+  ro.object_id         AS object_id,
+  ro.address           AS address,
+  oc.class_name        AS object_class,
+  r.creation_date      AS registry_date,
+  ow.full_name         AS owner,
+  r.registry_authority AS registry_authority
+FROM reestr r
+JOIN realty_object ro
+  ON ro.object_id = r.object_id
+LEFT JOIN object_class oc
+  ON oc.class_id = ro.class_id
+JOIN owner ow
+  ON ow.owner_id = r.owner_id
+ORDER BY ro.object_id, r.creation_date
+2025-12-21T07:32:01.115572Z	   21 Query	SHOW CREATE TABLE owner
+2025-12-21T07:35:59.639709Z	   21 Query	DESC owner
+2025-12-21T07:56:55.830490Z	   21 Query	DESC resstr
+2025-12-21T07:57:48.253677Z	   21 Query	DESC reestr
+2025-12-21T07:58:46.131524Z	   21 Query	DESC realty_object
+2025-12-21T07:59:05.134716Z	   21 Query	DESC assesment
+2025-12-21T07:59:20.191301Z	   21 Query	DESC assessment
+2025-12-21T07:59:54.005233Z	   21 Query	DESC class_object
+2025-12-21T08:00:40.509496Z	   21 Query	DESC object_class
